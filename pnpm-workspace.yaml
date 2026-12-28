@@ -1,12 +1,13 @@
-shellEmulator: true
+minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
+trustPolicyExclude:
+  - tinyexec@1.2.2
+  - semver@6.3.1
+
+shellEmulator: true
 
 allowBuilds:
   '@parcel/watcher': true
   es5-ext: true
   esbuild: true
-
-trustPolicyExclude:
-  - tinyexec@1.2.2
-  - semver@6.3.1

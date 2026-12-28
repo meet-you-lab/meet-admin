@@ -38,7 +38,7 @@ Meet-Admin 是一款基于 Vue 3、TypeScript、Vite 8、Pinia、Element Plus �
 
 ## 环境要求
 
-- Node.js `>= 24`（见 `.nvmrc`）
+- Node.js `>= 26`（见 `.nvmrc`）
 - pnpm `>= 11`
 
 ## 安装使用步骤

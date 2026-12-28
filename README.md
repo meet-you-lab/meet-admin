@@ -38,7 +38,7 @@ Meet-Admin is an open-source admin framework built with Vue 3, TypeScript, Vite 
 
 ## Requirements
 
-- Node.js `>= 24` (see `.nvmrc`)
+- Node.js `>= 26` (see `.nvmrc`)
 - pnpm `>= 11`
 
 ## Installation and usage

@@ -4,7 +4,7 @@ This file provides guidance to AI coding agents when working with code in this r
 
 ## Project
 
-Meet-Admin is a Vue 3.5 + TypeScript + Vite 8 admin framework using Element Plus, Pinia, UnoCSS, and Vue I18n. Package manager is **pnpm** (`>= 11`), Node `>= 24`. There is no test suite — verification is type-check + lint.
+Meet-Admin is a Vue 3.5 + TypeScript + Vite 8 admin framework using Element Plus, Pinia, UnoCSS, and Vue I18n. Package manager is **pnpm** (`>= 11`), Node `>= 26`. There is no test suite — verification is type-check + lint.
 
 ## Commands
 
