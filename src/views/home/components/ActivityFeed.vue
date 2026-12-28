@@ -13,11 +13,36 @@ interface ActivityType extends Partial<TimelineItemProps> {
 
 // 动态列表
 const activities = computed<ActivityType[]>(() => [
-  { user: 'Admin', content: t('activity.content.0'), timestamp: t('activity.time.0'), type: 'primary' },
-  { user: 'Vivian', content: t('activity.content.1'), timestamp: t('activity.time.1'), type: 'success' },
-  { user: 'Kevin', content: t('activity.content.2'), timestamp: t('activity.time.2'), type: 'warning' },
-  { user: 'System', content: t('activity.content.3'), timestamp: t('activity.time.3'), type: 'info' },
-  { user: 'Lucy', content: t('activity.content.4'), timestamp: t('activity.time.4'), type: 'primary' },
+  {
+    user: 'Admin',
+    content: t('activity.content.0'),
+    timestamp: t('activity.time.0'),
+    type: 'primary',
+  },
+  {
+    user: 'Vivian',
+    content: t('activity.content.1'),
+    timestamp: t('activity.time.1'),
+    type: 'success',
+  },
+  {
+    user: 'Kevin',
+    content: t('activity.content.2'),
+    timestamp: t('activity.time.2'),
+    type: 'warning',
+  },
+  {
+    user: 'System',
+    content: t('activity.content.3'),
+    timestamp: t('activity.time.3'),
+    type: 'info',
+  },
+  {
+    user: 'Lucy',
+    content: t('activity.content.4'),
+    timestamp: t('activity.time.4'),
+    type: 'primary',
+  },
 ]);
 </script>
 

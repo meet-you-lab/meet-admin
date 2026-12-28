@@ -35,7 +35,9 @@ const formProps = computed(() => omit(props, [
 
 // 列数
 const cols = computed(() => {
-  const defaultCols = props.inline ? { xs: 1, sm: 2, md: 3, lg: 4, xl: 5 } : 1;
+  const defaultCols = props.inline
+    ? { xs: 1, sm: 2, md: 3, lg: 4, xl: 5 }
+    : 1;
   return props.cols ?? defaultCols;
 });
 

@@ -56,7 +56,9 @@ function onCancel() {
 
 // 全屏 --- start
 const fullscreen = ref(props.fullscreen);
-const ariaLabel = computed(() => fullscreen.value ? t('components.popup.exitFullscreen') : t('components.popup.fullscreen'));
+const ariaLabel = computed(() => fullscreen.value
+  ? t('components.popup.exitFullscreen')
+  : t('components.popup.fullscreen'));
 
 function handleFullScreen() {
   fullscreen.value = !fullscreen.value;
@@ -77,8 +79,12 @@ const maxHeight = computed(() => {
   }
 
   // 非全屏态下，以 maxHeight 为上限，同时用视口高度兜底，避免小屏下弹窗溢出视口
-  const top = typeof props.top === 'number' ? `${props.top}px` : props.top;
-  const max = typeof props.maxHeight === 'number' ? `${props.maxHeight}px` : props.maxHeight;
+  const top = typeof props.top === 'number'
+    ? `${props.top}px`
+    : props.top;
+  const max = typeof props.maxHeight === 'number'
+    ? `${props.maxHeight}px`
+    : props.maxHeight;
 
   return `min(${max}, calc(100vh - ${top} - ${headerHeight}px - ${footerHeight}px))`;
 });

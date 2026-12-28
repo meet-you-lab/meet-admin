@@ -26,10 +26,14 @@ const uploadRef = useTemplateRef<UploadInstance>('UploadImage');
 const wrapperRef = useTemplateRef<HTMLDivElement>('wrapperRef');
 
 // 是否是圆形, 同时不能是拖拽上传
-const borderRadius = computed(() => !props.drag && props.circle ? '50%' : '6px');
+const borderRadius = computed(() => !props.drag && props.circle
+  ? '50%'
+  : '6px');
 
 // 宽高, 如果是拖拽上传并且没有图片则宽度为300px
-const width = computed(() => props.width || (props.drag && !model.value ? '300px' : '150px'));
+const width = computed(() => props.width || (props.drag && !model.value
+  ? '300px'
+  : '150px'));
 const height = computed(() => props.height || '150px');
 
 const {

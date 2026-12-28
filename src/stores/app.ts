@@ -26,7 +26,9 @@ export const useAppStore = defineStore('app-store', () => {
 
   // 解析后的实际配色（auto 跟随系统）
   const colorScheme = computed(() => {
-    return colorMode.value === 'auto' ? system.value : colorMode.value;
+    return colorMode.value === 'auto'
+      ? system.value
+      : colorMode.value;
   });
   const isDark = computed(() => colorScheme.value === 'dark');
 
@@ -34,7 +36,9 @@ export const useAppStore = defineStore('app-store', () => {
   const { x: mouseX, y: mouseY } = useMouse({ type: 'client' });
 
   function setColorMode(mode: BasicColorSchema) {
-    const targetScheme = mode === 'auto' ? system.value : mode;
+    const targetScheme = mode === 'auto'
+      ? system.value
+      : mode;
     // 浏览器不支持 / 用户偏好减少动画 / 实际配色不变时直接切换
     if (
       typeof document.startViewTransition !== 'function'
@@ -64,7 +68,11 @@ export const useAppStore = defineStore('app-store', () => {
       ];
 
       const animation = document.documentElement.animate(
-        { clipPath: isDark.value ? [...clipPath].reverse() : clipPath },
+        {
+          clipPath: isDark.value
+            ? [...clipPath].reverse()
+            : clipPath,
+        },
         {
           duration: 400,
           easing: 'ease-in',

@@ -29,12 +29,23 @@ export function initElementPlus() {
       strategy: 'fixed',
       modifiers: [
         // 微调下拉菜单相对触发元素的偏移量 [横向, 纵向]
-        { name: 'offset', options: { offset: [-8, 15] } },
+        {
+          name: 'offset',
+          options: {
+            offset: [-8, 15],
+          },
+        },
         // 空间不足时的候选翻转位置（按顺序优先尝试）
         {
           name: 'flip',
           options: {
-            fallbackPlacements: ['top-start', 'bottom-end', 'top-end', 'right-start', 'left-start'],
+            fallbackPlacements: [
+              'top-start',
+              'bottom-end',
+              'top-end',
+              'right-start',
+              'left-start',
+            ],
           },
         },
       ],

@@ -9,16 +9,52 @@ const { t } = useI18n();
 
 // 项目基础信息，tag 指定需要以 el-tag 高亮展示的类型
 const projectInfo = computed(() => [
-  { label: t('info.name'), value: pkg.name },
-  { label: t('info.version'), value: `v${pkg.version}`, tag: 'primary' as const },
-  { label: t('info.description'), value: pkg.description },
-  { label: t('info.author'), value: pkg.author?.name },
-  { label: t('info.license'), value: pkg.license, tag: 'success' as const },
-  { label: t('info.node'), value: pkg.engines?.node, tag: 'info' as const },
-  { label: t('info.pnpm'), value: pkg.engines?.pnpm, tag: 'info' as const },
-  { label: t('info.buildTime'), value: timeFormat(__BUILD_TIME__, 'YYYY-MM-DD HH:mm:ss') },
-  { label: t('info.homepage'), value: pkg.homepage, link: pkg.homepage },
-  { label: t('info.repository'), value: pkg.repository?.url?.replace(/\.git$/, ''), link: pkg.repository?.url?.replace(/\.git$/, '') },
+  {
+    label: t('info.name'),
+    value: pkg.name,
+  },
+  {
+    label: t('info.version'),
+    value: `v${pkg.version}`,
+    tag: 'primary' as const,
+  },
+  {
+    label: t('info.description'),
+    value: pkg.description,
+  },
+  {
+    label: t('info.author'),
+    value: pkg.author?.name,
+  },
+  {
+    label: t('info.license'),
+    value: pkg.license,
+    tag: 'success' as const,
+  },
+  {
+    label: t('info.node'),
+    value: pkg.engines?.node,
+    tag: 'info' as const,
+  },
+  {
+    label: t('info.pnpm'),
+    value: pkg.engines?.pnpm,
+    tag: 'info' as const,
+  },
+  {
+    label: t('info.buildTime'),
+    value: timeFormat(__BUILD_TIME__, 'YYYY-MM-DD HH:mm:ss'),
+  },
+  {
+    label: t('info.homepage'),
+    value: pkg.homepage,
+    link: pkg.homepage,
+  },
+  {
+    label: t('info.repository'),
+    value: pkg.repository?.url?.replace(/\.git$/, ''),
+    link: pkg.repository?.url?.replace(/\.git$/, ''),
+  },
 ]);
 
 // 依赖列表：由 package.json 转换为表格数据
@@ -44,10 +80,34 @@ const filteredDevDeps = computed(() =>
 
 // 顶部速览卡片
 const quickStats = computed(() => [
-  { key: 'version', label: t('quick.version'), value: `v${pkg.version}`, icon: 'icon-park-outline:tag-one', color: '#409eff' },
-  { key: 'prod', label: t('quick.prod'), value: prodDeps.length, icon: 'icon-park-outline:box', color: '#67c23a' },
-  { key: 'dev', label: t('quick.dev'), value: devDeps.length, icon: 'icon-park-outline:code', color: '#e6a23c' },
-  { key: 'license', label: t('quick.license'), value: pkg.license, icon: 'icon-park-outline:certificate', color: '#9b59b6' },
+  {
+    key: 'version',
+    label: t('quick.version'),
+    value: `v${pkg.version}`,
+    icon: 'icon-park-outline:tag-one',
+    color: '#409eff',
+  },
+  {
+    key: 'prod',
+    label: t('quick.prod'),
+    value: prodDeps.length,
+    icon: 'icon-park-outline:box',
+    color: '#67c23a',
+  },
+  {
+    key: 'dev',
+    label: t('quick.dev'),
+    value: devDeps.length,
+    icon: 'icon-park-outline:code',
+    color: '#e6a23c',
+  },
+  {
+    key: 'license',
+    label: t('quick.license'),
+    value: pkg.license,
+    icon: 'icon-park-outline:certificate',
+    color: '#9b59b6',
+  },
 ]);
 </script>
 

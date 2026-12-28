@@ -13,7 +13,12 @@ const basicHtml = ref('<p>开始编辑吧，右侧会实时展示编辑器输出
 // 场景二：自定义工具栏 —— 通过 toolbarConfig.excludeKeys 排除指定菜单
 const customToolbarHtml = ref('<p>该编辑器隐藏了「全屏」「视频」相关菜单。</p>');
 const customToolbarConfig = {
-  excludeKeys: ['fullScreen', 'group-video', 'insertVideo', 'uploadVideo'],
+  excludeKeys: [
+    'fullScreen',
+    'group-video',
+    'insertVideo',
+    'uploadVideo',
+  ],
 };
 
 // 场景三：多实例 zIndex —— 两个编辑器并排，验证获得焦点的一方浮层不被遮挡
@@ -33,7 +38,9 @@ function validateContent(_rule: unknown, value: string, callback: (error?: Error
     callback();
 }
 const rules = {
-  content: [{ required: true, validator: validateContent, trigger: 'change' }],
+  content: [
+    { required: true, validator: validateContent, trigger: 'change' },
+  ],
 };
 
 function handleSubmit() {

@@ -18,5 +18,7 @@ export function hasAuth(auth?: string | string[]) {
   const userStore = useUserStore();
   const buttons = userStore.userInfo?.buttons ?? [];
 
-  return isArray(auth) ? auth.some(item => buttons.includes(item)) : buttons.includes(auth);
+  return isArray(auth)
+    ? auth.some(item => buttons.includes(item))
+    : buttons.includes(auth);
 }

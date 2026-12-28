@@ -20,7 +20,9 @@ export function dateFormatter(row: any, column: any, format: string = 'YYYY-MM-D
   if (value == null || value === '')
     return value;
 
-  return dayjs(value).isValid() ? timeFormat(value, format) : value;
+  return dayjs(value).isValid()
+    ? timeFormat(value, format)
+    : value;
 }
 
 /**
@@ -111,7 +113,9 @@ export function createTableExpose(tableRef: Readonly<ShallowRef<TableInstance | 
       return tableRef.value?.[key as keyof TableInstance];
     },
     has(_target, key) {
-      return tableRef.value ? key in tableRef.value : false;
+      return tableRef.value
+        ? key in tableRef.value
+        : false;
     },
   });
 }

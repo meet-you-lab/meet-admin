@@ -10,7 +10,14 @@ const tooltipDisabled = ref(false);
 const placement = ref<Placement>('top');
 const effect = ref<'dark' | 'light'>('dark');
 
-const placements: Placement[] = ['top', 'bottom', 'left', 'right', 'top-start', 'bottom-end'];
+const placements: Placement[] = [
+  'top',
+  'bottom',
+  'left',
+  'right',
+  'top-start',
+  'bottom-end',
+];
 
 const longText = '这是一段非常长的文本，用于演示 AppText 的溢出检测能力：当容器宽度不足以完整展示内容时，文本会自动省略，并在鼠标悬停时通过 tooltip 展示完整内容；未溢出时则不会出现 tooltip，避免无意义的打扰。';
 

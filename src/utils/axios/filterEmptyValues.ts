@@ -20,12 +20,17 @@ export function filterEmptyValues(obj: any): any {
   if (!obj || typeof obj !== 'object')
     return obj;
 
-  const result: any = Array.isArray(obj) ? [] : {};
+  const result: any = Array.isArray(obj)
+    ? []
+    : {};
 
   for (const key in obj) {
     const value = obj[key];
-    if (value !== null && value !== undefined)
-      result[key] = typeof value === 'object' ? filterEmptyValues(value) : value;
+    if (value !== null && value !== undefined) {
+      result[key] = typeof value === 'object'
+        ? filterEmptyValues(value)
+        : value;
+    }
   }
 
   return result;

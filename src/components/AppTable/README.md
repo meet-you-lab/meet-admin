@@ -387,12 +387,31 @@ const columns: TableColumns = [
     align: 'center',
     maxButtons: 3, // 可选，默认 3
     buttons: [
-      { label: '查看', onClick: ({ row }) => handleView(row) },
-      { label: '编辑', onClick: ({ row }) => handleEdit(row) },
+      {
+        label: '查看',
+        onClick: ({ row }) => handleView(row)
+      },
+      {
+        label: '编辑',
+        onClick: ({ row }) => handleEdit(row)
+      },
       // show 返回 false 的按钮不渲染（权限控制）
-      { label: '审核', show: () => hasAuth('audit'), onClick: ({ row }) => handleAudit(row) },
-      { label: '禁用', type: 'warning', disabled: ({ row }) => row.status === 0, onClick: ({ row }) => handleDisable(row) },
-      { label: '删除', type: 'danger', onClick: ({ row }) => handleDelete(row) },
+      {
+        label: '审核',
+        show: () => hasAuth('audit'),
+        onClick: ({ row }) => handleAudit(row)
+      },
+      {
+        label: '禁用',
+        type: 'warning',
+        disabled: ({ row }) => row.status === 0,
+        onClick: ({ row }) => handleDisable(row)
+      },
+      {
+        label: '删除',
+        type: 'danger',
+        onClick: ({ row }) => handleDelete(row)
+      },
     ],
   },
 ];

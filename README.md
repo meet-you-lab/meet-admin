@@ -24,7 +24,7 @@ Meet-Admin is an open-source admin framework built with Vue 3, TypeScript, Vite 
 
 - Vue 3 + TypeScript with `<script setup>` SFCs
 - Vite 8 toolchain (gzip / brotli compression, JSX/TSX support, dev proxy, vue-devtools, …)
-- Pinia 3 for state management with `pinia-plugin-persistedstate`
+- Pinia 4 for state management with `pinia-plugin-persistedstate`
 - Element Plus with on-demand component resolution and global size / dark-mode switching
 - UnoCSS (Wind3 preset + attributify + rem-to-px) with custom shortcuts and dynamic rules, plus a shared 4px spacing scale (`src/styles/variables.scss`)
 - Type-safe Axios wrapper: bearer-token injection, duplicate-request cancellation, optional loading overlay, auto success / error toasts, 401 handling, and payload sanitization

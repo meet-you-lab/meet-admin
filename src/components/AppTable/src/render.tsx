@@ -61,13 +61,19 @@ export function handleMoneyRender(scope: RenderScope<AnyObj>, money?: Money<AnyO
   if (isMoneyHidden(money))
     return '***';
 
-  const linkResult = typeof money?.link === 'function' ? money.link(scope) : money?.link;
+  const linkResult = typeof money?.link === 'function'
+    ? money.link(scope)
+    : money?.link;
 
   return renderMoney({
-    value: money?.value ? money.value(scope) : scope.row[prop!],
+    value: money?.value
+      ? money.value(scope)
+      : scope.row[prop!],
     highlightNegativeAmounts: money?.highlightNegativeAmounts || false,
     link: !!linkResult,
-    callBack: money?.callBack ? () => money.callBack!(scope) : undefined,
+    callBack: money?.callBack
+      ? () => money.callBack!(scope)
+      : undefined,
   });
 }
 
@@ -117,18 +123,20 @@ function imageComponent(src: string, previewSrcList: string[], index = 0) {
       preview-teleported
     >
       {
-        { toolbar: ({ actions, reset, activeIndex }: ImageToolbar) => {
-          return (
-            <>
-              <AppIcon icon="ZoomOut" onClick={() => actions('zoomOut')}></AppIcon>
-              <AppIcon icon="ZoomIn" onClick={() => actions('zoomIn')}></AppIcon>
-              <AppIcon icon="Download" onClick={() => handleDownload(previewSrcList, activeIndex)}></AppIcon>
-              <AppIcon icon="RefreshLeft" onClick={() => actions('anticlockwise')}></AppIcon>
-              <AppIcon icon="RefreshRight" onClick={() => actions('clockwise')}></AppIcon>
-              <AppIcon icon="Refresh" onClick={reset}></AppIcon>
-            </>
-          );
-        } }
+        {
+          toolbar: ({ actions, reset, activeIndex }: ImageToolbar) => {
+            return (
+              <>
+                <AppIcon icon="ZoomOut" onClick={() => actions('zoomOut')}></AppIcon>
+                <AppIcon icon="ZoomIn" onClick={() => actions('zoomIn')}></AppIcon>
+                <AppIcon icon="Download" onClick={() => handleDownload(previewSrcList, activeIndex)}></AppIcon>
+                <AppIcon icon="RefreshLeft" onClick={() => actions('anticlockwise')}></AppIcon>
+                <AppIcon icon="RefreshRight" onClick={() => actions('clockwise')}></AppIcon>
+                <AppIcon icon="Refresh" onClick={reset}></AppIcon>
+              </>
+            );
+          },
+        }
       }
     </ElImage>
   );
@@ -155,16 +163,24 @@ function renderOperationButton(scope: RenderScope<AnyObj>, button: OperationButt
   if (button.render)
     return button.render(scope);
 
-  const label = typeof button.label === 'function' ? button.label(scope) : button.label;
-  const disabled = typeof button.disabled === 'function' ? button.disabled(scope) : button.disabled;
-  const icon = typeof button.icon === 'function' ? button.icon(scope) : button.icon;
+  const label = typeof button.label === 'function'
+    ? button.label(scope)
+    : button.label;
+  const disabled = typeof button.disabled === 'function'
+    ? button.disabled(scope)
+    : button.disabled;
+  const icon = typeof button.icon === 'function'
+    ? button.icon(scope)
+    : button.icon;
 
   return (
     <ElButton
       link
       type={button.type ?? 'primary'}
       disabled={disabled}
-      icon={icon ? () => <AppIcon icon={icon}></AppIcon> : undefined}
+      icon={icon
+        ? () => <AppIcon icon={icon}></AppIcon>
+        : undefined}
       onClick={() => button.onClick?.(scope)}
     >
       {label}
@@ -191,7 +207,9 @@ export function handleOperationRender(scope: RenderScope<AnyObj>, column: TableC
 
   // 权限过滤：show 显式为 false（或函数返回 false），或未拥有 auth 指定的按钮权限，则不渲染
   const visibleButtons = rawButtons.filter((button) => {
-    const show = typeof button.show === 'function' ? button.show(scope) : button.show;
+    const show = typeof button.show === 'function'
+      ? button.show(scope)
+      : button.show;
     return show !== false && hasAuth(button.auth);
   });
 
@@ -200,8 +218,12 @@ export function handleOperationRender(scope: RenderScope<AnyObj>, column: TableC
 
   const max = column.maxButtons ?? 3;
   const isOverflow = visibleButtons.length > max;
-  const inlineButtons = isOverflow ? visibleButtons.slice(0, max) : visibleButtons;
-  const moreButtons = isOverflow ? visibleButtons.slice(max) : [];
+  const inlineButtons = isOverflow
+    ? visibleButtons.slice(0, max)
+    : visibleButtons;
+  const moreButtons = isOverflow
+    ? visibleButtons.slice(max)
+    : [];
 
   return (
     <AppFlex size={8} justify="center" align="center">
@@ -216,7 +238,14 @@ export function handleOperationRender(scope: RenderScope<AnyObj>, column: TableC
         >
           {{
             reference: () => (
-              <ElButton link type="primary" class="app-table-operation-more" {...{ title: $t('components.table.more') }}>
+              <ElButton
+                link
+                type="primary"
+                class="app-table-operation-more"
+                {...{
+                  title: $t('components.table.more'),
+                }}
+              >
                 <AppIcon icon="More"></AppIcon>
               </ElButton>
             ),

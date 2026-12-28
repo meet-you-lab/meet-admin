@@ -28,7 +28,12 @@ const { tableProps, params, resetParams, getTableData } = useTable({
     { prop: 'username', label: '用户名', minWidth: 120 },
     { prop: 'nickname', label: '昵称', minWidth: 120 },
     { prop: 'phone', label: '手机号', width: 130 },
-    { prop: 'email', label: '邮箱', minWidth: 160, showOverflowTooltip: true },
+    {
+      prop: 'email',
+      label: '邮箱',
+      minWidth: 160,
+      showOverflowTooltip: true,
+    },
     {
       prop: 'gender',
       label: '性别',
@@ -52,7 +57,12 @@ const { tableProps, params, resetParams, getTableData } = useTable({
         );
       },
     },
-    { prop: 'remark', label: '备注', minWidth: 160, showOverflowTooltip: true },
+    {
+      prop: 'remark',
+      label: '备注',
+      minWidth: 160,
+      showOverflowTooltip: true,
+    },
     {
       label: '操作',
       type: 'operation',

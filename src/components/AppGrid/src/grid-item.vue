@@ -71,7 +71,12 @@ const style = computed<Partial<Properties>>(() => {
 // 将 itemRef 一并纳入监听：挂载后 itemRef 由 null 变为元素时触发首次注册，
 // 之后 suffix / span / offset 变化时自动同步
 watch(
-  () => [itemRef.value, props.suffix, props.span, props.offset],
+  () => [
+    itemRef.value,
+    props.suffix,
+    props.span,
+    props.offset,
+  ],
   () => {
     if (itemRef.value && context) {
       context.registerItem(itemRef.value, {

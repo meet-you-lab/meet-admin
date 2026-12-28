@@ -52,10 +52,18 @@ onMounted(getUserConfig);
 const formRef = ref<FormInstance>();
 const rules: FormRules = {
   username: [
-    { required: true, message: t('page.login.usernameError'), trigger: 'blur' },
+    {
+      required: true,
+      message: t('page.login.usernameError'),
+      trigger: 'blur',
+    },
   ],
   password: [
-    { required: true, message: t('page.login.passwordError'), trigger: 'blur' },
+    {
+      required: true,
+      message: t('page.login.passwordError'),
+      trigger: 'blur',
+    },
   ],
 };
 

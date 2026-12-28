@@ -12,14 +12,40 @@ const { t } = useI18n();
 const option = computed<EChartsOption>(() => ({
   color: palette,
   tooltip: { trigger: 'axis', confine: true },
-  legend: { data: [t('chart.trend.series0'), t('chart.trend.series1')], right: 0, top: 0, icon: 'roundRect' },
-  grid: { left: 8, right: 12, bottom: 4, top: 40 },
+  legend: {
+    data: [
+      t('chart.trend.series0'),
+      t('chart.trend.series1'),
+    ],
+    right: 0,
+    top: 0,
+    icon: 'roundRect',
+  },
+  grid: {
+    left: 8,
+    right: 12,
+    bottom: 4,
+    top: 40,
+  },
   xAxis: {
     type: 'category',
     boundaryGap: false,
-    data: [t('weekDays.mon'), t('weekDays.tue'), t('weekDays.wed'), t('weekDays.thu'), t('weekDays.fri'), t('weekDays.sat'), t('weekDays.sun')],
+    data: [
+      t('weekDays.mon'),
+      t('weekDays.tue'),
+      t('weekDays.wed'),
+      t('weekDays.thu'),
+      t('weekDays.fri'),
+      t('weekDays.sat'),
+      t('weekDays.sun'),
+    ],
   },
-  yAxis: { type: 'value', splitLine: { lineStyle: { type: 'dashed' } } },
+  yAxis: {
+    type: 'value',
+    splitLine: {
+      lineStyle: { type: 'dashed' },
+    },
+  },
   series: [
     {
       name: t('chart.trend.series0'),

@@ -59,7 +59,9 @@ function handleRepossess() {
  * @param type 固定类型
  */
 function isFixed(item: TableColumnCheck, type: 'left' | 'right') {
-  return type === 'left' ? item.fixed === true || item.fixed === 'left' : item.fixed === 'right';
+  return type === 'left'
+    ? item.fixed === true || item.fixed === 'left'
+    : item.fixed === 'right';
 }
 
 /**
@@ -70,7 +72,9 @@ function isFixed(item: TableColumnCheck, type: 'left' | 'right') {
 function handleFixed(val: TableColumnCheck, type: 'left' | 'right') {
   columnChecks.value.forEach((item) => {
     if (item.prop === val.prop) {
-      item.fixed = isFixed(item, type) ? false : type;
+      item.fixed = isFixed(item, type)
+        ? false
+        : type;
     }
   });
 }

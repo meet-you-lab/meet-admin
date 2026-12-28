@@ -40,7 +40,10 @@ const isExpanded = ref(true);
 const isCheckedAll = ref(false);
 
 function collectAllIds(list: Menu.Tree[]): number[] {
-  return list.flatMap(node => [node.id, ...collectAllIds(node.children ?? [])]);
+  return list.flatMap(node => [
+    node.id,
+    ...collectAllIds(node.children ?? []),
+  ]);
 }
 
 function handleCheckAll() {

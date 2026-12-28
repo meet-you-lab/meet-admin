@@ -96,7 +96,9 @@ function unregisterItem(el: HTMLElement) {
 // 计算子项实际占据的列数：普通项的 offset 视为占用前置列，后缀项不应用 offset；
 // 超出总列数的部分按占满一整行计算，避免撑出隐式列
 function itemCols(item: GridItemInfo) {
-  const raw = item.isSuffix ? item.span : item.offset + item.span;
+  const raw = item.isSuffix
+    ? item.span
+    : item.offset + item.span;
   return Math.min(raw, cols.value);
 }
 
@@ -157,7 +159,9 @@ const visibleSet = computed(() => {
     .filter(([, item]) => !item.isSuffix)
     .map(([el]) => el)
     .sort((a, b) =>
-      a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1,
+      a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING
+        ? -1
+        : 1,
     );
 
   // 特殊处理：在 xs 断点且 cols = 1 时，按行展示前 collapsedRows 个普通项

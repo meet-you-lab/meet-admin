@@ -55,7 +55,9 @@ export const useTabStore = defineStore('tab-store', () => {
 
   // 添加标签
   const addTab = (value: TabsMenu) => {
-    const action = value.path === homePage ? 'unshift' : 'push';
+    const action = value.path === homePage
+      ? 'unshift'
+      : 'push';
     if (!value.hideInTag && !hasExistTab(value.path) && value.title?.length) {
       state.value.tabs[action](value);
     }
@@ -119,8 +121,12 @@ export const useTabStore = defineStore('tab-store', () => {
       const hasActiveTab = leftTabs.some(item => item.path === state.value.currentTabPath);
       if (hasActiveTab)
         await router.push(path);
-      if (state.value.tabs[0])
-        state.value.tabs = [state.value.tabs[0], ...state.value.tabs.slice(index)];
+      if (state.value.tabs[0]) {
+        state.value.tabs = [
+          state.value.tabs[0],
+          ...state.value.tabs.slice(index),
+        ];
+      }
 
       const KeepAliveList = state.value.tabs.filter(item => item.keepAlive);
       routeStore.handleKeepAlive(KeepAliveList.map(item => item.name));

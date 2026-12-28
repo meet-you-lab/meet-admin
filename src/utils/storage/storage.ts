@@ -36,7 +36,9 @@ class WebStorage {
     const stringData = JSON.stringify({
       value,
       time: Date.now(),
-      expire: expire ? Date.now() + expire * 1000 : null,
+      expire: expire
+        ? Date.now() + expire * 1000
+        : null,
     });
     return this.store.setItem(this.getKey(key), stringData);
   }

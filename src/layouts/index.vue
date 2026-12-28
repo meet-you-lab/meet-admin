@@ -22,7 +22,9 @@ watch(locale, async () => {
 
 const watermarkContent = computed(() => {
   const { nickname } = userStore.userInfo;
-  return watermark.value ? `${nickname || import.meta.env.VITE_APP_NAME} ${dayjs().format('YYYY-MM-DD')}` : '';
+  return watermark.value
+    ? `${nickname || import.meta.env.VITE_APP_NAME} ${dayjs().format('YYYY-MM-DD')}`
+    : '';
 });
 
 const watermarkFont = computed(() => ({

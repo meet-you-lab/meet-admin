@@ -32,7 +32,9 @@ const flexDirection = computed<FlexDirection>(() => {
   return 'row';
 });
 
-const flexWrap = computed<FlexWrap>(() => (!props.wrap || props.vertical ? 'nowrap' : 'wrap'));
+const flexWrap = computed<FlexWrap>(() => (!props.wrap || props.vertical
+  ? 'nowrap'
+  : 'wrap'));
 
 const style = computed(() => ({
   display: props.inline ? 'inline-flex' : 'flex',

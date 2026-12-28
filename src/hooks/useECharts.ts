@@ -45,7 +45,9 @@ export function useECharts(chartRef: TemplateRef<HTMLDivElement>, option: EChart
   // 图表切换语言
   const { locale } = useI18n();
   watch(locale, initChart);
-  const currentLocale = computed(() => (locale.value === 'zh-CN' ? 'zh' : 'en'));
+  const currentLocale = computed(() => (locale.value === 'zh-CN'
+    ? 'zh'
+    : 'en'));
 
   // 初始化图表，创建一个 ECharts 实例
   function initChart() {

@@ -41,7 +41,10 @@ export async function useConfirm<T extends ApiFunc>(
   }
   catch {
     // 用户主动取消，静默 resolve，不产生控制台错误
-    ElMessage({ type: 'info', message: $t('hooks.confirm.cancelled') });
+    ElMessage({
+      type: 'info',
+      message: $t('hooks.confirm.cancelled'),
+    });
     return;
   }
 

@@ -112,12 +112,23 @@ export default function createVitePlugins(env: any) {
     UnoCSS(),
     AutoImport({
       dts: 'src/typings/auto-imports.d.ts',
-      imports: ['vue', 'vue-router', 'pinia', '@vueuse/core', 'vue-i18n'],
-      resolvers: [ElementPlusResolver()],
+      imports: [
+        'vue',
+        'vue-router',
+        'pinia',
+        '@vueuse/core',
+        'vue-i18n',
+      ],
+      resolvers: [
+        ElementPlusResolver(),
+      ],
     }),
     Components({
       dts: 'src/typings/components.d.ts',
-      resolvers: [ElementPlusResolver(), createCustomTransformer()],
+      resolvers: [
+        ElementPlusResolver(),
+        createCustomTransformer(),
+      ],
       dirs: ['src/components'],
       deep: false,
     }),

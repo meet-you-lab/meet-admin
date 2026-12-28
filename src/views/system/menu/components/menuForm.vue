@@ -18,7 +18,9 @@ const title = computed(() => {
 const menuList = ref<Menu.Tree[]>([]);
 async function getMenuList() {
   const res = await fetchMenuList();
-  menuList.value = [{ id: 0, name: '主类目', children: res.data } as Menu.Tree];
+  menuList.value = [
+    { id: 0, name: '主类目', children: res.data } as Menu.Tree,
+  ];
 }
 // 获取菜单 --- end
 

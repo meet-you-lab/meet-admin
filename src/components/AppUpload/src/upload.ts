@@ -79,7 +79,13 @@ export interface AppUploadProps {
   multiple: boolean;
 }
 
-export const imageTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'image/svg+xml'];
+export const imageTypes = [
+  'image/jpeg',
+  'image/png',
+  'image/gif',
+  'image/webp',
+  'image/svg+xml',
+];
 
 type EmitType = 'success';
 
@@ -114,7 +120,9 @@ export function useUpload(
   // 文件类型提示
   const fileTypeTips = computed(() => {
     const { fileType } = props;
-    return fileType.length ? fileType.map(item => item.split('/')[1]).join('、') : '';
+    return fileType.length
+      ? fileType.map(item => item.split('/')[1]).join('、')
+      : '';
   });
 
   /**

@@ -139,7 +139,10 @@ openPopup({
 // 关闭默认底部,组件内部提交成功后通过 props 传入的回调关闭
 const { close } = openPopup({
   title: '编辑用户',
-  content: h(UserForm, { userId: 1, onDone: () => close() }),
+  content: h(UserForm, {
+    userId: 1,
+    onDone: () => close()
+  }),
   showFooter: false,
 });
 ```

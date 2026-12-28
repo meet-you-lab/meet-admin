@@ -68,7 +68,9 @@ export function useTable<A extends ApiFunc>(config: TableConfig<A>) {
   const params = computed(() => {
     const { formatParams } = config;
     // 传入浅拷贝，避免 formatParams 内部修改参数（如追加派生字段）污染搜索表单的原始参数
-    return formatParams ? formatParams({ ...apiParams.value }) : apiParams.value;
+    return formatParams
+      ? formatParams({ ...apiParams.value })
+      : apiParams.value;
   });
 
   // 合计数据
@@ -120,7 +122,9 @@ export function useTable<A extends ApiFunc>(config: TableConfig<A>) {
       }
 
       // 格式化返回数据
-      tableData.value = config.formatData ? config.formatData(list) : list;
+      tableData.value = config.formatData
+        ? config.formatData(list)
+        : list;
 
       // 处理单元格合并, 传入根据那些 key 进行合并
       if (config.spanOptions)
@@ -158,8 +162,12 @@ export function useTable<A extends ApiFunc>(config: TableConfig<A>) {
     const { rowIndex } = params;
     const rowSpan = spanList.value[rowIndex] ?? 0;
     return {
-      rowspan: rowSpan > 0 ? rowSpan : 0,
-      colspan: rowSpan > 0 ? 1 : 0,
+      rowspan: rowSpan > 0
+        ? rowSpan
+        : 0,
+      colspan: rowSpan > 0
+        ? 1
+        : 0,
     };
   }
 

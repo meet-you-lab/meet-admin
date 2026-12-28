@@ -11,13 +11,34 @@ const { t } = useI18n();
 // 分类销量柱状图
 const option = computed<EChartsOption>(() => ({
   color: palette,
-  tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, confine: true },
-  grid: { left: 8, right: 12, bottom: 4, top: 20 },
+  tooltip: {
+    trigger: 'axis',
+    axisPointer: { type: 'shadow' },
+    confine: true,
+  },
+  grid: {
+    left: 8,
+    right: 12,
+    bottom: 4,
+    top: 20,
+  },
   xAxis: {
     type: 'category',
-    data: [t('months.jan'), t('months.feb'), t('months.mar'), t('months.apr'), t('months.may'), t('months.jun')],
+    data: [
+      t('months.jan'),
+      t('months.feb'),
+      t('months.mar'),
+      t('months.apr'),
+      t('months.may'),
+      t('months.jun'),
+    ],
   },
-  yAxis: { type: 'value', splitLine: { lineStyle: { type: 'dashed' } } },
+  yAxis: {
+    type: 'value',
+    splitLine: {
+      lineStyle: { type: 'dashed' },
+    },
+  },
   series: [
     {
       name: t('chart.sales.title'),

@@ -42,9 +42,18 @@ const colorModeOptions = [
 ];
 
 const settingTabOptions = computed(() => [
-  { label: t('systemSettings.tabs.appearance'), value: 'appearance' },
-  { label: t('systemSettings.tabs.layout'), value: 'layout' },
-  { label: t('systemSettings.tabs.general'), value: 'general' },
+  {
+    label: t('systemSettings.tabs.appearance'),
+    value: 'appearance',
+  },
+  {
+    label: t('systemSettings.tabs.layout'),
+    value: 'layout',
+  },
+  {
+    label: t('systemSettings.tabs.general'),
+    value: 'general',
+  },
 ]);
 const sizeOptions = ['default', 'large', 'small'];
 const templateOptions = computed(() => Object.entries(layoutTemplates).map(([value, template]) => ({

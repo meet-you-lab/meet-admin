@@ -24,11 +24,26 @@ const option = computed<EChartsOption>(() => ({
       label: { show: false },
       emphasis: { scaleSize: 8 },
       data: [
-        { value: 1048, name: t('chart.source.items.0') },
-        { value: 735, name: t('chart.source.items.1') },
-        { value: 580, name: t('chart.source.items.2') },
-        { value: 484, name: t('chart.source.items.3') },
-        { value: 300, name: t('chart.source.items.4') },
+        {
+          value: 1048,
+          name: t('chart.source.items.0'),
+        },
+        {
+          value: 735,
+          name: t('chart.source.items.1'),
+        },
+        {
+          value: 580,
+          name: t('chart.source.items.2'),
+        },
+        {
+          value: 484,
+          name: t('chart.source.items.3'),
+        },
+        {
+          value: 300,
+          name: t('chart.source.items.4'),
+        },
       ],
     },
   ],

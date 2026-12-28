@@ -14,7 +14,10 @@ export type SFCWithInstall<T> = T & ObjectPlugin<[]>;
 export function withInstall<T, E extends Record<string, any> = object>(main: T, extra?: E) {
   (main as SFCWithInstall<T>).install = (app: App): void => {
     // 注册主组件和附属组件
-    for (const comp of [main, ...Object.values(extra ?? {})]) {
+    for (const comp of [
+      main,
+      ...Object.values(extra ?? {}),
+    ]) {
       if (comp && comp.name) {
         app.component(comp.name, comp);
       }

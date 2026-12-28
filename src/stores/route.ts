@@ -34,7 +34,10 @@ export const useRouteStore = defineStore('route-store', () => {
     // 取出 Layout 的静态子路由，与动态路由同级处理，保持静态/动态菜单结构一致
     const layoutRoute = router.options.routes.find(item => item.name === LAYOUT_NAME);
     const staticRoutes = layoutRoute?.children ?? [];
-    const businessRoutes = [...staticRoutes, ...dynamicRoutes];
+    const businessRoutes = [
+      ...staticRoutes,
+      ...dynamicRoutes,
+    ];
 
     state.value.routes = businessRoutes;
     state.value.menus = processMenus(businessRoutes);

@@ -60,7 +60,12 @@ const searchableMenus = computed<SearchableMenu[]>(() => {
       title,
       icon: item.meta?.icon,
       fullPinyin: pinyin(title, { toneType: 'none', separator: '', nonZh: 'removed' }).toLowerCase(),
-      initials: pinyin(title, { pattern: 'first', toneType: 'none', separator: '', nonZh: 'removed' }).toLowerCase(),
+      initials: pinyin(title, {
+        pattern: 'first',
+        toneType: 'none',
+        separator: '',
+        nonZh: 'removed',
+      }).toLowerCase(),
     };
   });
 });
@@ -70,7 +75,11 @@ const menuList = computed<MenuHistoryItem[]>(() => {
   if (!isSearching.value) {
     return searchHistory.value.flatMap((history) => {
       const menu = searchableMenus.value.find(item => item.path === history.path);
-      return menu ? [{ path: menu.path, title: menu.title, icon: menu.icon }] : [];
+      return menu
+        ? [
+            { path: menu.path, title: menu.title, icon: menu.icon },
+          ]
+        : [];
     });
   }
 
@@ -149,7 +158,9 @@ function scrollTo(index: number) {
   const keepIndex = 2;
   // 单个元素的高度，包括了元素的gap和容器的padding
   const elHeight = 63;
-  const distance = index * elHeight > keepIndex * elHeight ? index * elHeight - keepIndex * elHeight : 0;
+  const distance = index * elHeight > keepIndex * elHeight
+    ? index * elHeight - keepIndex * elHeight
+    : 0;
   scrollbarRef.value!.scrollTo({ top: distance });
 }
 
@@ -164,7 +175,9 @@ function handleKeyUp() {
 
   // 获取该菜单第一次出现的位置
   const index = menuList.value.findIndex(item => item.path === activeMenuPath.value);
-  const nextIndex = index <= 0 ? length - 1 : index - 1;
+  const nextIndex = index <= 0
+    ? length - 1
+    : index - 1;
 
   activeMenuPath.value = menuList.value?.[nextIndex]?.path ?? '';
   scrollTo(nextIndex);
@@ -181,7 +194,9 @@ function handleKeyDown() {
 
   // 获取该菜单第一次出现的位置
   const index = menuList.value.findIndex(item => item.path === activeMenuPath.value);
-  const nextIndex = index === length - 1 ? 0 : index + 1;
+  const nextIndex = index === length - 1
+    ? 0
+    : index + 1;
 
   activeMenuPath.value = menuList.value?.[nextIndex]?.path ?? '';
   scrollTo(nextIndex);

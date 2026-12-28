@@ -20,25 +20,85 @@ const activeTab = ref<NoticeType>('notice');
 
 const noticeMap = reactive<Record<NoticeType, NoticeItem[]>>({
   notice: [
-    { id: 1, title: '系统升级通知', content: '系统将于今晚 22:00 - 24:00 进行例行维护升级，请提前保存工作内容。', time: timeFormat(dayjs().subtract(1, 'hour')), read: false },
-    { id: 2, title: '安全公告', content: '检测到您的账号在新设备上登录，如非本人操作请及时修改密码。', time: timeFormat(dayjs().subtract(1, 'day')), read: false },
-    { id: 3, title: '版本发布', content: 'v2.4.0 版本已发布，新增多项功能优化，详情请查看更新日志。', time: timeFormat(dayjs().subtract(3, 'day')), read: true },
+    {
+      id: 1,
+      title: '系统升级通知',
+      content: '系统将于今晚 22:00 - 24:00 进行例行维护升级，请提前保存工作内容。',
+      time: timeFormat(dayjs().subtract(1, 'hour')),
+      read: false,
+    },
+    {
+      id: 2,
+      title: '安全公告',
+      content: '检测到您的账号在新设备上登录，如非本人操作请及时修改密码。',
+      time: timeFormat(dayjs().subtract(1, 'day')),
+      read: false,
+    },
+    {
+      id: 3,
+      title: '版本发布',
+      content: 'v2.4.0 版本已发布，新增多项功能优化，详情请查看更新日志。',
+      time: timeFormat(dayjs().subtract(3, 'day')),
+      read: true,
+    },
   ],
   message: [
-    { id: 1, title: '张三', content: '项目进度报告已经整理好了，请查收。', time: timeFormat(dayjs().subtract(10, 'minute')), read: false },
-    { id: 2, title: '李四', content: '下午 3 点的会议改到 4 点，请知悉。', time: timeFormat(dayjs().subtract(2, 'hour')), read: false },
+    {
+      id: 1,
+      title: '张三',
+      content: '项目进度报告已经整理好了，请查收。',
+      time: timeFormat(dayjs().subtract(10, 'minute')),
+      read: false,
+    },
+    {
+      id: 2,
+      title: '李四',
+      content: '下午 3 点的会议改到 4 点，请知悉。',
+      time: timeFormat(dayjs().subtract(2, 'hour')),
+      read: false,
+    },
   ],
   todo: [
-    { id: 1, title: '审批申请', content: '王五提交的请假申请待您审批。', time: timeFormat(dayjs().subtract(30, 'minute')), read: false },
-    { id: 2, title: '合同签署', content: '采购合同待签署，请尽快处理。', time: timeFormat(dayjs().subtract(5, 'hour')), read: false },
-    { id: 3, title: '任务提醒', content: '本周工作总结待提交。', time: timeFormat(dayjs().subtract(1, 'day')), read: true },
+    {
+      id: 1,
+      title: '审批申请',
+      content: '王五提交的请假申请待您审批。',
+      time: timeFormat(dayjs().subtract(30, 'minute')),
+      read: false,
+    },
+    {
+      id: 2,
+      title: '合同签署',
+      content: '采购合同待签署，请尽快处理。',
+      time: timeFormat(dayjs().subtract(5, 'hour')),
+      read: false,
+    },
+    {
+      id: 3,
+      title: '任务提醒',
+      content: '本周工作总结待提交。',
+      time: timeFormat(dayjs().subtract(1, 'day')),
+      read: true,
+    },
   ],
 });
 
 const tabs = computed(() => ([
-  { key: 'notice' as const, label: t('notification.tabs.notice'), icon: 'icon-park-outline:tips-one' },
-  { key: 'message' as const, label: t('notification.tabs.message'), icon: 'icon-park-outline:message' },
-  { key: 'todo' as const, label: t('notification.tabs.todo'), icon: 'icon-park-outline:list-checkbox' },
+  {
+    key: 'notice' as const,
+    label: t('notification.tabs.notice'),
+    icon: 'icon-park-outline:tips-one',
+  },
+  {
+    key: 'message' as const,
+    label: t('notification.tabs.message'),
+    icon: 'icon-park-outline:message',
+  },
+  {
+    key: 'todo' as const,
+    label: t('notification.tabs.todo'),
+    icon: 'icon-park-outline:list-checkbox',
+  },
 ]));
 
 function unreadCount(type: NoticeType) {

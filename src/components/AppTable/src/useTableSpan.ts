@@ -25,7 +25,9 @@ export function useTableSpan() {
         const rowItem = data[index - 1];
 
         if (rowItem) {
-          const isSameRow = typeof keys === 'string' ? item[keys] === rowItem[keys] : areObjectsEqualForKeys(item, rowItem, keys);
+          const isSameRow = typeof keys === 'string'
+            ? item[keys] === rowItem[keys]
+            : areObjectsEqualForKeys(item, rowItem, keys);
 
           if (isSameRow) {
             spanList.value[currentRow] = (spanList.value[currentRow] ?? 0) + 1;

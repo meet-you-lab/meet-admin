@@ -31,15 +31,24 @@ function getPendingKey(config: InternalAxiosRequestConfig) {
   if (typeof data === 'string')
     data = qs.parse(data);
 
-  const dataKey = data instanceof FormData ? stringifyFormData(data) : qs.stringify(data);
-  return [url, method, qs.stringify(params), dataKey].join('&');
+  const dataKey = data instanceof FormData
+    ? stringifyFormData(data)
+    : qs.stringify(data);
+  return [
+    url,
+    method,
+    qs.stringify(params),
+    dataKey,
+  ].join('&');
 }
 
 // 将 FormData 序列化为可比较的字符串（File 用 名称:大小:修改时间 表示）
 function stringifyFormData(formData: FormData): string {
   const parts: string[] = [];
   formData.forEach((value, key) => {
-    const entry = value instanceof File ? `${value.name}:${value.size}:${value.lastModified}` : String(value);
+    const entry = value instanceof File
+      ? `${value.name}:${value.size}:${value.lastModified}`
+      : String(value);
     parts.push(`${key}=${entry}`);
   });
   return parts.sort().join('&');

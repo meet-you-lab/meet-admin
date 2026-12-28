@@ -13,7 +13,11 @@ function mockUploadApi(formData: FormData) {
   return new Promise<{ code: number; data: { url: string }; message: string }>((resolve) => {
     setTimeout(() => {
       const url = `${URL.createObjectURL(file)}#/${encodeURIComponent(file.name)}`;
-      resolve({ code: 200, data: { url }, message: '上传成功' });
+      resolve({
+        code: 200,
+        data: { url },
+        message: '上传成功',
+      });
     }, 600);
   });
 }
@@ -35,7 +39,9 @@ const basicFiles = ref<UploadUserFile[]>([]);
 const basicModel = computed(() => {
   if (type.value === 'image')
     return basicImage.value;
-  return type.value === 'images' ? basicImages.value : basicFiles.value;
+  return type.value === 'images'
+    ? basicImages.value
+    : basicFiles.value;
 });
 
 // 场景二：多图上传 —— 拖拽 + 数量限制
@@ -55,8 +61,12 @@ const form = reactive({
 });
 const formRef = ref();
 const rules = {
-  idCard: [{ required: true, message: '请上传证件照片', trigger: 'change' }],
-  attachments: [{ required: true, message: '请上传附件材料', trigger: 'change' }],
+  idCard: [
+    { required: true, message: '请上传证件照片', trigger: 'change' },
+  ],
+  attachments: [
+    { required: true, message: '请上传附件材料', trigger: 'change' },
+  ],
 };
 
 function handleSubmit() {

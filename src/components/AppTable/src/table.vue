@@ -43,7 +43,14 @@ const attrs = useAttrs() as Record<string, any>;
 const tableProps = computed(() => {
   return {
     ...attrs,
-    ...omit(props, ['title', 'card', 'loading', 'loadingText', 'columns', 'pagination']),
+    ...omit(props, [
+      'title',
+      'card',
+      'loading',
+      'loadingText',
+      'columns',
+      'pagination',
+    ]),
   } as AppBaseTableProps;
 });
 

@@ -11,10 +11,30 @@ const router = useRouter();
 
 // 快捷入口
 const shortcuts = computed(() => [
-  { label: t('shortcuts.user'), icon: 'tabler:users', color: '#409eff', path: '/system/user' },
-  { label: t('shortcuts.role'), icon: 'carbon:user-role', color: '#67c23a', path: '/system/role' },
-  { label: t('shortcuts.menu'), icon: 'tabler:menu-2', color: '#e6a23c', path: '/system/menu' },
-  { label: t('shortcuts.grid'), icon: 'tabler:layout-grid', color: '#9b59b6', path: '/demo/grid' },
+  {
+    label: t('shortcuts.user'),
+    icon: 'tabler:users',
+    color: '#409eff',
+    path: '/system/user',
+  },
+  {
+    label: t('shortcuts.role'),
+    icon: 'carbon:user-role',
+    color: '#67c23a',
+    path: '/system/role',
+  },
+  {
+    label: t('shortcuts.menu'),
+    icon: 'tabler:menu-2',
+    color: '#e6a23c',
+    path: '/system/menu',
+  },
+  {
+    label: t('shortcuts.grid'),
+    icon: 'tabler:layout-grid',
+    color: '#9b59b6',
+    path: '/demo/grid',
+  },
 ]);
 
 function goTo(path: string) {
@@ -23,10 +43,34 @@ function goTo(path: string) {
 
 // 待办列表
 const todos = ref([
-  { id: 1, text: t('todo.items.0'), done: false, tag: t('todo.tags.urgent'), tagType: 'danger' },
-  { id: 2, text: t('todo.items.1'), done: false, tag: t('todo.tags.normal'), tagType: 'warning' },
-  { id: 3, text: t('todo.items.2'), done: true, tag: t('todo.tags.done'), tagType: 'success' },
-  { id: 4, text: t('todo.items.3'), done: false, tag: t('todo.tags.normal'), tagType: 'warning' },
+  {
+    id: 1,
+    text: t('todo.items.0'),
+    done: false,
+    tag: t('todo.tags.urgent'),
+    tagType: 'danger',
+  },
+  {
+    id: 2,
+    text: t('todo.items.1'),
+    done: false,
+    tag: t('todo.tags.normal'),
+    tagType: 'warning',
+  },
+  {
+    id: 3,
+    text: t('todo.items.2'),
+    done: true,
+    tag: t('todo.tags.done'),
+    tagType: 'success',
+  },
+  {
+    id: 4,
+    text: t('todo.items.3'),
+    done: false,
+    tag: t('todo.tags.normal'),
+    tagType: 'warning',
+  },
 ]);
 watchEffect(() => {
   remaining.value = todos.value.filter(i => !i.done).length;

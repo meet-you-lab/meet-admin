@@ -44,8 +44,12 @@ const form = ref({
 
 // 表单验证规则
 const rules = {
-  idCard: [{ required: true, message: '请上传证件照片', trigger: 'change' }],
-  attachments: [{ required: true, message: '请上传附件材料', trigger: 'change' }]
+  idCard: [
+    { required: true, message: '请上传证件照片', trigger: 'change' }
+  ],
+  attachments: [
+    { required: true, message: '请上传附件材料', trigger: 'change' }
+  ]
 };
 
 // 自定义上传接口

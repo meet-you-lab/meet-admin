@@ -5,7 +5,9 @@ import nzhCn from 'nzh/cn';
 export function moneyThousand(money: number | string) {
   if (money === '' || Number.isNaN(Number(money)))
     return '0';
-  return Number(money) !== 0 ? fmt(money, ',=2') : String(money);
+  return Number(money) !== 0
+    ? fmt(money, ',=2')
+    : String(money);
 }
 
 /**
@@ -14,7 +16,9 @@ export function moneyThousand(money: number | string) {
  * @param outSymbol 是否输出货币符号
  */
 export function moneyCN(money: number | string, outSymbol = false) {
-  const numMoney = typeof money === 'string' ? Number(money) : money;
+  const numMoney = typeof money === 'string'
+    ? Number(money)
+    : money;
 
   if (Number.isNaN(numMoney))
     return '';

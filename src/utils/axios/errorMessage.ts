@@ -22,12 +22,17 @@ function resolveGenericMessage(error: any): string {
   const status = error?.response?.status;
   if (status) {
     const key = STATUS_MESSAGE_KEYS[status] ?? 'axios.errorStatus.default';
-    return status === 404 ? `${$t(key)}: ${error.response.config?.url}` : $t(key);
+    return status === 404
+      ? `${$t(key)}: ${error.response.config?.url}`
+      : $t(key);
   }
   if (error?.message?.includes('timeout'))
     return $t('axios.errorStatus.timeout');
-  if (error?.message?.includes('Network'))
-    return window.navigator.onLine ? $t('axios.errorStatus.abnormal') : $t('axios.errorStatus.disconnect');
+  if (error?.message?.includes('Network')) {
+    return window.navigator.onLine
+      ? $t('axios.errorStatus.abnormal')
+      : $t('axios.errorStatus.disconnect');
+  }
   return $t('axios.errorStatus.default');
 }
 

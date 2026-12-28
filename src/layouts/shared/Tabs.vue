@@ -65,7 +65,12 @@ const contextmenuRef = ref<DropdownInstance>();
 // 虚拟触发元素：让 el-dropdown 弹层锚定到鼠标右击的坐标处
 const cursor = shallowRef({ x: 0, y: 0 });
 const virtualRef: Measurable = {
-  getBoundingClientRect: () => DOMRect.fromRect({ x: cursor.value.x, y: cursor.value.y, width: 0, height: 0 }),
+  getBoundingClientRect: () => DOMRect.fromRect({
+    x: cursor.value.x,
+    y: cursor.value.y,
+    width: 0,
+    height: 0,
+  }),
 };
 
 // 右击 tab 显示菜单

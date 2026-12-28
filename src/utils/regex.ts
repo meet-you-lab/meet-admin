@@ -19,5 +19,7 @@ export function regex(key: keyof typeof Regex, test?: string): RegExp | boolean 
     regexCache.set(key, reg);
   }
 
-  return test ? reg.test(test) : reg;
+  return test
+    ? reg.test(test)
+    : reg;
 }

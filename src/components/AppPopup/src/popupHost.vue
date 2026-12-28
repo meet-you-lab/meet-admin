@@ -37,7 +37,9 @@ function handleClosed(item: PopupItem) {
 }
 
 function resolveContent(item: PopupItem) {
-  return () => typeof item.content === 'string' || isVNode(item.content) ? item.content : h(item.content);
+  return () => typeof item.content === 'string' || isVNode(item.content)
+    ? item.content
+    : h(item.content);
 }
 </script>
 

@@ -59,7 +59,9 @@ service.interceptors.request.use(
 
     // 显示 Loading
     if (options.loading) {
-      const loadingText = isString(options.loading) ? options.loading : $t('axios.loadingText');
+      const loadingText = isString(options.loading)
+        ? options.loading
+        : $t('axios.loadingText');
       createLoading(loadingText);
     }
 
@@ -98,15 +100,20 @@ service.interceptors.response.use(
       if (data.code === 401)
         await handleUnauthorized();
 
-      if (options.errorMessage)
-        ElMessage.error(isString(options.errorMessage) ? options.errorMessage : requestError.message);
+      if (options.errorMessage) {
+        ElMessage.error(isString(options.errorMessage)
+          ? options.errorMessage
+          : requestError.message);
+      }
 
       return Promise.reject(requestError);
     }
 
     // 是否需要成功提示
     if (options.successMessage) {
-      const messageText = isString(options.successMessage) ? options.successMessage : data.message;
+      const messageText = isString(options.successMessage)
+        ? options.successMessage
+        : data.message;
       ElMessage.success(messageText);
     }
 
@@ -131,7 +138,9 @@ service.interceptors.response.use(
       await handleUnauthorized();
 
     const requestError = new RequestError(
-      resolveErrorMessage(error, isString(options.errorMessage) ? options.errorMessage : undefined),
+      resolveErrorMessage(error, isString(options.errorMessage)
+        ? options.errorMessage
+        : undefined),
       status ?? 'NETWORK_ERROR',
       error,
     );

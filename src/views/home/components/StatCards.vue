@@ -7,10 +7,43 @@ const { t } = useI18n();
 
 // 顶部统计卡片
 const stats = computed(() => [
-  { key: 'visits', label: t('stats.visits'), value: 12875, delta: 12.5, up: true, icon: 'material-symbols:visibility-outline-rounded', color: '#409eff' },
-  { key: 'orders', label: t('stats.orders'), value: 1286, delta: 8.2, up: true, icon: 'material-symbols:shopping-cart-outline', color: '#67c23a' },
-  { key: 'users', label: t('stats.users'), value: 3642, delta: -3.1, up: false, icon: 'tabler:users', color: '#e6a23c' },
-  { key: 'amount', label: t('stats.amount'), value: 89432, delta: 21.7, up: true, money: true, icon: 'material-symbols:payments-outline', color: '#9b59b6' },
+  {
+    key: 'visits',
+    label: t('stats.visits'),
+    value: 12875,
+    delta: 12.5,
+    up: true,
+    icon: 'material-symbols:visibility-outline-rounded',
+    color: '#409eff',
+  },
+  {
+    key: 'orders',
+    label: t('stats.orders'),
+    value: 1286,
+    delta: 8.2,
+    up: true,
+    icon: 'material-symbols:shopping-cart-outline',
+    color: '#67c23a',
+  },
+  {
+    key: 'users',
+    label: t('stats.users'),
+    value: 3642,
+    delta: -3.1,
+    up: false,
+    icon: 'tabler:users',
+    color: '#e6a23c',
+  },
+  {
+    key: 'amount',
+    label: t('stats.amount'),
+    value: 89432,
+    delta: 21.7,
+    up: true,
+    money: true,
+    icon: 'material-symbols:payments-outline',
+    color: '#9b59b6',
+  },
 ]);
 
 // 数字滚动动画：从 0 缓动到目标值，交由 el-statistic 渲染

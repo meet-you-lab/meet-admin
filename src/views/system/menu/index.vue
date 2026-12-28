@@ -30,7 +30,9 @@ const { tableProps, params, resetParams, getTableData } = useTable({
         } as const;
 
         const t = MENU_TYPE_MAP[row.type as keyof typeof MENU_TYPE_MAP];
-        return t ? <ElTag type={t.type}>{t.label}</ElTag> : '-';
+        return t
+          ? <ElTag type={t.type}>{t.label}</ElTag>
+          : '-';
       },
     },
     {
@@ -39,10 +41,17 @@ const { tableProps, params, resetParams, getTableData } = useTable({
       width: 70,
       align: 'center',
       renderContent: ({ row }) => {
-        return row.icon ? <AppIcon icon={row.icon} size="16px" /> : '-';
+        return row.icon
+          ? <AppIcon icon={row.icon} size="16px" />
+          : '-';
       },
     },
-    { prop: 'path', label: '路由路径', minWidth: 160, showOverflowTooltip: true },
+    {
+      prop: 'path',
+      label: '路由路径',
+      minWidth: 160,
+      showOverflowTooltip: true,
+    },
     { prop: 'sort', label: '排序', width: 70 },
     {
       prop: 'status',

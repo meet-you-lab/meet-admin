@@ -18,7 +18,13 @@ const businessRoutes = Object.values(businessModules).map(mod => mod.default);
 
 // Layout 作为容器，业务路由与动态路由保持同一层级挂到其 children 下
 const routes: RouteRecordRaw[] = [
-  { ...Layout, children: [...Layout.children, ...businessRoutes] },
+  {
+    ...Layout,
+    children: [
+      ...Layout.children,
+      ...businessRoutes,
+    ],
+  },
 ];
 
 export const router = createRouter({
