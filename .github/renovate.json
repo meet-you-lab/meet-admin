@@ -1,0 +1,53 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "schedule:weekly",
+    ":semanticCommitTypeAll(chore)"
+  ],
+  "timezone": "Asia/Shanghai",
+  "rebaseWhen": "conflicted",
+  "labels": ["dependencies"],
+  "rangeStrategy": "bump",
+  "automerge": false,
+  "prConcurrentLimit": 5,
+  "vulnerabilityAlerts": {
+    "enabled": true
+  },
+  "packageRules": [
+    {
+      "matchDatasources": ["npm"],
+      "minimumReleaseAge": "3 days",
+      "internalChecksFilter": "strict"
+    },
+    {
+      "matchDepTypes": ["engines"],
+      "enabled": false
+    },
+    {
+      "matchUpdateTypes": ["patch"],
+      "matchDepTypes": ["devDependencies"],
+      "groupName": "all patch devDependencies",
+      "groupSlug": "all-patch-dev-dependencies"
+    },
+    {
+      "matchPackageNames": [
+        "@wangeditor-next/editor",
+        "@wangeditor-next/editor-for-vue"
+      ],
+      "groupName": "wangEditor packages"
+    },
+    {
+      "matchPackageNames": ["cz-git", "czg"],
+      "groupName": "commit tooling"
+    },
+    {
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": ">=6.0.0 <7.0.0"
+    },
+    {
+      "matchPackageNames": ["sass"],
+      "allowedVersions": ">=1.0.0 <2.0.0"
+    }
+  ]
+}
