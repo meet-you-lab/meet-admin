@@ -13,7 +13,6 @@ const TYPE_CONFIG = [
   { value: 'fix', name: '🐛 fix:       修复问题' },
   { value: 'wip', name: '🚧 wip:       开发中（临时提交）' },
   { value: 'docs', name: '📚 docs:      文档更新' },
-  { value: 'style', name: '🎨 style:     代码格式调整' },
   { value: 'refactor', name: '♻️ refactor:  代码重构（不改变功能）' },
   { value: 'perf', name: '⚡ perf:      性能优化' },
   { value: 'test', name: '✅ test:      测试相关' },
