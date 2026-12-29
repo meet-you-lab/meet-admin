@@ -17,7 +17,6 @@ const TYPE_CONFIG = [
   { value: 'refactor', name: '♻️ refactor:  代码重构（不改变功能）' },
   { value: 'perf', name: '⚡ perf:      性能优化' },
   { value: 'test', name: '✅ test:      测试相关' },
-  { value: 'build', name: '🔧 build:     构建系统或依赖' },
   { value: 'ci', name: '👷 ci:        CI/CD 配置' },
   { value: 'chore', name: '🔨 chore:     日常维护及其他杂项' },
   { value: 'revert', name: '⏪ revert:    撤销提交' },
