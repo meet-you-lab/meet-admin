@@ -21,6 +21,10 @@
       "internalChecksFilter": "strict"
     },
     {
+      "matchDepTypes": ["engines"],
+      "enabled": false
+    },
+    {
       "matchUpdateTypes": ["patch"],
       "matchDepTypes": ["devDependencies"],
       "groupName": "all patch devDependencies",
